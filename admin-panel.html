@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Physix</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="../index.html" class="logo-link">Physix</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="admin-panel.html" class="nav-link active">Admin Panel</a></li>
+                <li><a href="#" class="nav-link" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Panel Section -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>Admin Panel</h1>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="users">Users Management</button>
+                <button class="tab-btn" data-tab="courses">Courses Management</button>
+                <button class="tab-btn" data-tab="statistics">Statistics</button>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div id="users" class="tab-content active">
+                <h2>Users Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search users...">
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr><td colspan="6">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Courses Management Tab -->
+            <div id="courses" class="tab-content">
+                <h2>Courses Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="courseSearch" placeholder="Search courses...">
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Students</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTable">
+                            <tr><td colspan="7">Loading courses...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="statistics" class="tab-content">
+                <h2>Platform Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number" id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Courses</h3>
+                        <p class="stat-number" id="totalCourses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Enrollments</h3>
+                        <p class="stat-number" id="totalEnrollments">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Rating</h3>
+                        <p class="stat-number" id="avgRating">0/5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Role Modal -->
+    <div id="roleModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="closeRoleModal">&times;</span>
+            <h2>Update User Role</h2>
+            <form id="roleForm">
+                <div class="form-group">
+                    <label for="newRole">Select New Role:</label>
+                    <select id="newRole" required>
+                        <option value="student">Student</option>
+                        <option value="instructor">Instructor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Role</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Eng : Mohamed Alaa</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

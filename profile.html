@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Physix</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="../index.html" class="logo-link">Physix</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+                <li><a href="#" class="nav-link" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- User Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <h1>User Profile</h1>
+
+            <div class="profile-container">
+                <!-- Profile Information -->
+                <div class="profile-main">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="avatar">U</div>
+                            <div class="profile-basic-info">
+                                <h2 id="userName">Loading...</h2>
+                                <p id="userEmail"></p>
+                                <p id="userRole" class="role-badge"></p>
+                            </div>
+                        </div>
+
+                        <div class="profile-bio">
+                            <h3>Bio</h3>
+                            <p id="userBio">No bio added yet</p>
+                        </div>
+
+                        <button class="btn btn-primary" id="editBtn">Edit Profile</button>
+                    </div>
+
+                    <!-- Learning Statistics -->
+                    <div class="profile-stats">
+                        <h3>Learning Statistics</h3>
+                        <div class="stats-mini-grid">
+                            <div class="stat-mini">
+                                <h4>Courses Enrolled</h4>
+                                <p id="statsEnrolled">0</p>
+                            </div>
+                            <div class="stat-mini">
+                                <h4>Certificates Earned</h4>
+                                <p id="statsCertificates">0</p>
+                            </div>
+                            <div class="stat-mini">
+                                <h4>Total Hours Learned</h4>
+                                <p id="statsHours">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enrolled Courses -->
+                <div class="profile-courses">
+                    <h3>Your Courses</h3>
+                    <div id="userCoursesList" class="courses-list-profile">
+                        <p>Loading your courses...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="closeEditModal">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editForm" class="auth-form">
+                <div class="form-group">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" name="bio" rows="4" placeholder="Tell us about yourself"></textarea>
+                </div>
+
+                <span class="error-message" id="editError"></span>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Eng : Mohamed Alaa.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

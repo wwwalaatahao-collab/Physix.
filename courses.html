@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Physix</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="../index.html" class="logo-link">Physix</a></h1>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                <li><a href="login.html" class="nav-link" id="loginLink">Login</a></li>
+                <li><a href="register.html" class="nav-link" id="registerLink">Register</a></li>
+                <li><a href="dashboard.html" class="nav-link hidden" id="dashboardLink">Dashboard</a></li>
+                <li><a href="#" class="nav-link hidden" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <h2>All Courses</h2>
+            
+            <!-- Filter Section -->
+            <div class="filters">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-box" 
+                    placeholder="Search courses..."
+                >
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Design">Design</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Language">Language</option>
+                </select>
+                <select id="levelFilter" class="filter-select">
+                    <option value="">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid" id="coursesList">
+                <div class="loading">Loading courses...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 id="modalTitle">Course Title</h2>
+            <p id="modalDescription"></p>
+            <div class="modal-details">
+                <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+                <p><strong>Level:</strong> <span id="modalLevel"></span></p>
+                <p><strong>Price:</strong> <span id="modalPrice"></span></p>
+                <p><strong>Duration:</strong> <span id="modalDuration"></span></p>
+                <p><strong>Rating:</strong> <span id="modalRating"></span></p>
+                <p><strong>Enrolled Students:</strong> <span id="modalEnrolled"></span></p>
+            </div>
+            <button class="btn btn-primary" id="enrollBtn">Enroll Now</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Eng : Mohamed Alaa.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/courses.js"></script>
+</body>
+</html>
